@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Om Classes - Determinants MCQ Test</title>
+<style>
+    body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f7f8;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+    #app {
+        background: white;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        width: 95%;
+        max-width: 900px;
+        border-radius: 8px;
+        padding: 30px 40px 60px;
+        position: relative;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 5px;
+        color: #004d99;
+    }
+    h3 {
+        text-align: center;
+        font-weight: normal;
+        color: #555;
+        margin-bottom: 30px;
+    }
+    #timer {
+        position: fixed;
+        top: 15px;
+        right: 20px;
+        background: #007acc;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 18px;
+        font-family: "Courier New", Courier, monospace;
+        user-select: none;
+        z-index: 1000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #question-number {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+        font-size: 18px;
+    }
+    #question-text {
+        font-size: 20px;
+        color: #222;
+        margin-bottom: 25px;
+        min-height: 80px;
+    }
+    .option {
+        background: #eef4fb;
+        padding: 15px 20px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: background-color 0.3s, border-color 0.3s;
+        font-size: 17px;
+        user-select: none;
+    }
+    .option:hover {
+        background: #d6e9ff;
+    }
+    .option.selected {
+        background: #cce5ff;
+        border-color: #3399ff;
+    }
+    #next-button, #submit-button {
+        margin-top: 20px;
+        padding: 15px 30px;
+        background-color: #007acc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        user-select: none;
+        display: inline-block;
+    }
+    #next-button:disabled, #submit-button:disabled {
+        background-color: #a1cbed;
+        cursor: not-allowed;
+    }
+    #controls {
+        text-align: center;
+        margin-top: 10px;
+    }
+    #result {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 22px;
+        color: #004d99;
+    }
+    #summary {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #333;
+        text-align: center;
+    }
+    #footer {
+        margin-top: 50px;
+        text-align: center;
+        font-size: 14px;
+        color: #aaa;
+    }
+</style>
+</head>
+<body>
+<div id="timer">03:00:00</div>
+
+<div id="app">
+    <h1>Om Classes</h1>
+    <h3>Determinants MCQ Test</h3>
+
+    <div id="question-container">
+        <div id="question-number"></div>
+        <div id="question-text"></div>
+        <div id="options-container"></div>
+        <div id="controls">
+            <button id="next-button" disabled>Next</button>
+            <button id="submit-button" style="display:none;">Submit Test</button>
+        </div>
+    </div>
+
+    <div id="result" style="display:none;"></div>
+    <div id="summary" style="display:none;"></div>
+    <div id="footer">© 2025 Om Classes</div>
+</div>
+
+<script>
+const questions = [
+    {
+        text: "Which of the following is correct?",
+        options: [
+            "A) | 2 4 17 | = -5",
+            "B) | 3 1 2 | = -12",
+            "C) | 3 4 5 | = 46",
+            "D) | 2 1 2 | = -4"
+        ],
+        answer: "C"
+    },
+    {
+        text: "If px⁴ + qx³ + rx² + sx + t = (2x³ + 1x² - 3x + 1) + (2x³ - 3x² + 4x - 3), then t is equal to:",
+        options: ["A) 39", "B) 20", "C) 15", "D) 21"],
+        answer: "D"
+    },
+    {
+        text: "If the minor of the (3,1) element (M₃₁) in the determinant | 0 1 secα | | tanα secα tanα | | 1 0 1 | is 1, find α (0 ≤ α ≤ π):",
+        options: ["A) 0", "B) 3π/4", "C) π", "D) All of these"],
+        answer: "D"
+    },
+    {
+        text: "If f(x) = (x-1) / (x+2), find value of (f(-1) - f(-2)) / (f(1) - f(2)):",
+        options: ["A) 0", "B) 1", "C) 3", "D) 4"],
+        answer: "A"
+    },
+    {
+        text: "If a₁ + a₂ + a₃ = p, a₂ + a₃ + a₄ = q, a₃ + a₄ + a₅ = r sums to zero, then p, q, r are in:",
+        options: ["A) A.P.", "B) G.P.", "C) H.P.", "D) None of these"],
+        answer: "A"
+    },
+    {
+        text: "If the determinant equals zero for given matrix, then x is:",
+        options: ["A) 0", "B) -9", "C) 3", "D) None of these"],
+        answer: "B"
+    },
+    {
+        text: "If a, b, c are positive and are p-th, q-th, and r-th terms respectively of a G.P., prove log_a p + log_b q + log_c r = 0:",
+        options: ["A) 8", "B) 5", "C) 2", "D) 0"],
+        answer: "D"
+    },
+    {
+        text: "The value of p * C₂₁ + q * C₂₂ + r * C₂₃ (cofactors) is:",
+        options: ["A) 0", "B) -Δ", "C) Δ", "D) None of these"],
+        answer: "A"
+    },
+    {
+        text: "The value of x * C₂₁ + y * C₂₂ + z * C₂₃ (cofactors) is:",
+        options: ["A) 0", "B) -Δ", "C) Δ", "D) None of these"],
+        answer: "C"
+    },
+    {
+        text: "The value of q * M₁₂ – y * M₂₂ + m * M₃₂ is:",
+        options: [
+            "A) 0",
+            "B) -Δ",
+            "C) x * M₂₁ – y * M₂₂ + z * M₂₃",
+            "D) Both (B) & (C)"
+        ],
+        answer: "D"
+    }
+    // Add more questions as needed, following this format
+];
+
+
+let currentQuestionIndex = 0;
+let score = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+const timerElem = document.getElementById('timer');
+const questionNumberElem = document.getElementById('question-number');
+const questionTextElem = document.getElementById('question-text');
+const optionsContainer = document.getElementById('options-container');
+const nextButton = document.getElementById('next-button');
+const submitButton = document.getElementById('submit-button');
+const resultContainer = document.getElementById('result');
+const summaryContainer = document.getElementById('summary');
+
+function formatTime(seconds) {
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')};
+}
+
+let timeLeft = 3 * 60 * 60; // 3 hours in seconds
+
+const countdown = setInterval(() => {
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        timerElem.textContent = "Time's Up!";
+        autoSubmit();
+        return;
+    }
+    timerElem.textContent = formatTime(timeLeft);
+    timeLeft--;
+}, 1000);
+
+function loadQuestion() {
+    nextButton.style.display = (currentQuestionIndex === questions.length -1) ? "none" : "inline-block";
+    submitButton.style.display = (currentQuestionIndex === questions.length -1) ? "inline-block" : "none";
+    nextButton.disabled = true;
+    resultContainer.style.display = 'none';
+    summaryContainer.style.display = 'none';
+
+    const q = questions[currentQuestionIndex];
+    questionNumberElem.textContent = Question ${currentQuestionIndex + 1} of ${questions.length};
+    questionTextElem.textContent = q.text;
+    optionsContainer.innerHTML = '';
+
+    q.options.forEach(optionText => {
+        const optionDiv = document.createElement('div');
+        optionDiv.classList.add('option');
+        optionDiv.textContent = optionText;
+        optionDiv.dataset.option = optionText[0]; // A, B, C, or D
+
+        optionDiv.onclick = () => {
+            Array.from(optionsContainer.children).forEach(child => {
+                child.classList.remove('selected');
+            });
+            optionDiv.classList.add('selected');
+            nextButton.disabled = false;
+            submitButton.disabled = false;
+        };
+
+        optionsContainer.appendChild(optionDiv);
+    });
+}
+
+function handleAnswer() {
+    const selected = document.querySelector('.option.selected');
+    if (!selected) return null;
+
+    const userAns = selected.dataset.option;
+    const correctAns = questions[currentQuestionIndex].answer;
+    return userAns === correctAns;
+}
+
+function nextQuestion() {
+    const isCorrect = handleAnswer();
+    if (isCorrect === null) return;
+    if (isCorrect) {
+        score += 4;
+        correctCount++;
+        showTemporaryResult(true);
+    } else {
+        score -= 1;
+        wrongCount++;
+        showTemporaryResult(false);
+    }
+    nextButton.disabled = true;
+
+    setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        }
+    }, 1500);
+}
+
+function showTemporaryResult(correct) {
+    resultContainer.style.display = 'block';
+    if (correct) {
+        resultContainer.textContent = '✔ Correct!';
+        resultContainer.style.color = '#2e7d32';
+    } else {
+        const correctAnswer = questions[currentQuestionIndex].answer;
+        resultContainer.textContent = ❌ Incorrect! Correct answer: ${correctAnswer};
+        resultContainer.style.color = '#c62828';
+    }
+}
+
+function autoSubmit() {
+    // disable buttons and hide question area
+    nextButton.style.display = 'none';
+    submitButton.style.display = 'none';
+
+    questionNumberElem.style.display = 'none';
+    questionTextElem.style.display = 'none';
+    optionsContainer.style.display = 'none';
+    resultContainer.style.display = 'none';
+
+    summaryContainer.style.display = 'block';
+    summaryContainer.innerHTML = `
+        <h2>Test Completed</h2>
+        <p>Total Questions Attempted: ${correctCount + wrongCount} / ${questions.length}</p>
+        <p>Correct Answers: ${correctCount}</p>
+        <p>Incorrect Answers: ${wrongCount}</p>
+        <p><strong>Final Score: ${score} / ${questions.length * 4}</strong></p>
+        <p>${score === questions.length * 4 ? "🎉 Perfect score! Outstanding performance!" :
+            score >= 0.8 * questions.length * 4 ? "👏 Excellent work!" :
+            score >= 0.5 * questions.length * 4 ? "👍 Good effort! Keep practicing." :
+            "📚 Keep practicing, you can improve!"}</p>
+    `;
+    timerElem.style.backgroundColor = '#c62828'; // red to signify test end
+    timerElem.textContent = "Test Submitted";
+}
+
+nextButton.addEventListener('click', nextQuestion);
+
+submitButton.addEventListener('click', () => {
+    // Check answer for last question
+    if (!document.querySelector('.option.selected')) {
+        alert("Please select an option before submitting.");
+        return;
+    }
+    const isCorrect = handleAnswer();
+    if (isCorrect) {
+        score += 4;
+        correctCount++;
+    } else {
+        score -= 1;
+        wrongCount++;
+    }
+    autoSubmit();
+});
+
+// Initial load
+loadQuestion();
+</script>
+</body>
+</html>
